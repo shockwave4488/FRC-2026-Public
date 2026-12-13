@@ -1,0 +1,209 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: monospace;
+  background-color: black;
+  
+  --theme-color-bright: #fcbc34;
+  --theme-color-mid: #e43049;
+  --theme-color-dark: #6d2624;
+  
+  --theme-color-gray: #222;
+  --theme-color-lime: #0F0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button {
+  display: inline-block;
+  font-size: 1.5em;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  color: var(--theme-color-gray);
+  background-color: var(--theme-color-mid);
+  border: var(--theme-color-mid) solid 0.5em;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+.button_spaced {
+  margin: 0.5em;
+  margin-right: 0;
+}
+.button_clickEffect {
+  opacity: 0.5;
+  transition: opacity 0s;
+}
+
+#topbar {
+  position: sticky;
+  top: 0;
+  background-color: var(--theme-color-dark);
+  color: var(--theme-color-bright);
+  border-bottom: var(--theme-color-bright) solid 0.5rem;
+}
+#title_and_status {
+  display: inline-block;
+  margin-left: 1em;
+}
+#robot_name {
+  float: right;
+  margin-right: 1em;
+  color: var(--theme-color-mid);
+}
+@media screen and (max-width: 1300px) {
+  #title {
+      display: none;
+  }
+}
+
+#main {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+#tabs, #console {
+  width: 100%;
+  height: 100%;
+}
+
+#tabs {
+  display: flex;
+  flex-direction: column;
+  max-width: 66%;
+  background-color: var(--theme-color-gray);
+  border-right: var(--theme-color-bright) solid 0.5rem;
+}
+#tabs_content {
+  height: 0;
+  flex-grow: 1;
+}
+#tabs_selector {
+  display: flex;
+  background-color: var(--theme-color-dark);
+  border-top: var(--theme-color-bright) solid 0.5rem;
+}
+#tabs_selector label {
+  width: 100%;
+  cursor: pointer;
+}
+#tabs_selector h2 {
+  text-align: center;
+  color: black;
+}
+#tab_widgets_radio:not(:checked) ~ #tabs_content > #tab_widgets,
+#tab_table_radio:not(:checked) ~ #tabs_content > #tab_table,
+#tab_logs_radio:not(:checked) ~ #tabs_content > #tab_logs {
+  display: none;
+}
+#tab_widgets_radio:checked ~ #tabs_selector #tab_widgets_radio_label h2,
+#tab_table_radio:checked ~ #tabs_selector #tab_table_radio_label h2,
+#tab_logs_radio:checked ~ #tabs_selector #tab_logs_radio_label h2 {
+  color: var(--theme-color-bright);
+}
+
+#tab_table {
+  display: flex;
+  height: 100%;
+  white-space: pre;
+  overflow: auto;
+}
+#tab_table > div {
+  display: flex;
+  flex-direction: column;
+  width: 0;
+  flex-grow: 1;
+}
+#tab_table_all {
+  border-right: var(--theme-color-bright) solid 0.5rem;
+}
+#tab_table > div > h2 {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  color: var(--theme-color-gray);
+  background-color: var(--theme-color-mid);
+}
+#tab_table > div > h2 > label {
+  position: absolute;
+}
+#tab_table_all_active_label {
+  left: 0.5em;
+}
+#tab_table_fav_active_label {
+  right: 0.5em;
+}
+#tab_table_all_active:not(:checked) ~ #tab_table_all {
+  display: none;
+}
+#tab_table_fav_active:not(:checked) ~ #tab_table_all {
+  border-right: none;
+}
+#tab_table_fav_active:not(:checked) ~ #tab_table_fav {
+  display: none;
+}
+#tab_table > div > div {
+  display: flex;
+  height: 100%;
+  overflow: auto;
+}
+#tab_table table {
+  width: 100%;
+  height: 0;
+}
+.graph {
+  display: block;
+  width: min(100%, 50em);
+  height: 25em;
+  box-sizing: border-box;
+  border: 0.25rem solid var(--theme-color-mid);
+}
+
+
+#packet_protocol_dropdown {
+  position: absolute;
+  display: none;
+  top: -30px;
+}
+#packet_protocol_dropdown_open:checked ~ #packet_protocol_dropdown {
+  display: block;
+}
+
+
+#topbar_comp_view {
+  background-color: var(--theme-color-gray);
+  mask-image: url(images/icons/comp_view.svg);
+  -webkit-mask-image: url(images/icons/comp_view.svg);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  width: 3em;
+  height: 3em;
+
+  float: right;
+  margin-right: 2em;
+  margin-top: 1em;
+  cursor: pointer;
+}
+#comp_view:checked ~ #topbar > #topbar_comp_view {
+  background-color: var(--theme-color-bright);
+}
+#comp_view:checked ~ #main > #tabs {
+  display: flex !important;
+  max-width: none;
+}
+#comp_view:checked ~ #main > #tabs > #tabs_selector {
+  display: none;
+}
+#comp_view:checked ~ #main > #tabs > #tabs_content > #tab_widgets {
+  display: flex;
+}
+#comp_view:checked ~ #main > #tabs > #tabs_content > *:not(#tab_widgets) {
+  display: none;
+}
+#comp_view:checked ~ #main > #console {
+  display: none;
+}
