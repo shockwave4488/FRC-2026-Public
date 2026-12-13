@@ -1,0 +1,60 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-ShootSourceAndGrabCenterNumberFive"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-GrabCenterNumberFiveAndShootPodium"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "autoShot"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-ShootPodiumAndGrabCenterNumberFour"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-GrabCenterNumberFourAndShootPodium"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "autoShot"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-ShootPodiumAndGrabCenterNumberThree"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-GrabCenterNumberThreeAndShootPodium"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "choreoAuto": false
+}

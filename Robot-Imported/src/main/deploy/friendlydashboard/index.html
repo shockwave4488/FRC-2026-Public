@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Friendly Dashboard</title>
+<style>
+/*<include styles/main.css>*/
+/*<include styles/console.css>*/
+/*<include styles/widgets.css>*/
+/*<include styles/tables.css>*/
+/*<include styles/logs.css>*/
+/*<include styles/alerts.css>*/
+</style>
+<script src="networktablesclients/msgpack/msgpack.js"></script>
+<script src="networktablesclients/nt4.js"></script>
+</head>
+<body onclick="onClick(event)">
+
+<input type="checkbox" id="comp_view" hidden />
+
+<div id="topbar">
+    <h1 id="title_and_status">
+        <text id="title">Friendly Dashboard:</text>
+        <text id="connect_status" title="Connect Status" style="color: var(--theme-color-mid);">Disconnected</text>
+        <text id="packet_status" title="Packet Protocol Status" style="color: var(--theme-color-mid);"></text>
+    </h1>
+    <label id="topbar_comp_view" for="comp_view" title="Competition View"></label>
+    <h1 id="robot_name"></h1>
+</div>
+
+<div id="main">
+    <div id="tabs">
+        <input type="radio" name="tabs_radio" id="tab_widgets_radio" hidden checked />
+        <input type="radio" name="tabs_radio" id="tab_table_radio" hidden />
+        <input type="radio" name="tabs_radio" id="tab_logs_radio" hidden />
+        <div id="tabs_content">
+            <div id="tab_widgets" class="group_bordered"></div>
+            <div id="tab_table">
+                <input id="tab_table_all_active" type="checkbox" checked hidden />
+                <input id="tab_table_fav_active" type="checkbox" checked hidden />
+                <div id="tab_table_all">
+                    <h2>All data<label id="tab_table_fav_active_label" for="tab_table_fav_active">&gt;</label></h2>
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="checkbox_column"></th>
+                                    <th>Name</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tab_table_all_content"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="tab_table_fav">
+                    <h2><label id="tab_table_all_active_label" for="tab_table_all_active">&lt;</label>Favorites</h2>
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="checkbox_column"></th>
+                                    <th>Name</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tab_table_fav_content"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="tab_logs">
+                <div id="tab_logs_header">
+                    <a class="button button_spaced" href="javascript:loadLogs()" download>Load Logs</a>
+                    <a class="button button_spaced" href="logs.zip" download>Download All Logs</a>
+                    <a class="button button_spaced" href="javascript:deleteAllLogs()"
+                            title="Doesn't delete the in use logs">Delete All Logs</a>
+                    <a class="button button_spaced" href="javascript:deleteOldLogs()"
+                            title="Deletes logs from other days">Delete Old Logs</a>
+                </div>
+                <div id="tab_logs_list"></div>
+                <input type="checkbox" id="tab_logs_viewer_active" hidden />
+                <div id="tab_logs_viewer">
+                    <div id="tab_logs_viewer_header">
+                        <h1 id="tab_logs_viewer_path"></h1>
+                    </div>
+                    <div id="tab_logs_viewer_content"></div>
+                    <div id="tab_logs_viewer_footer">
+                        <label class="button button_spaced" for="tab_logs_viewer_active">Close</label>
+                        <a class="button button_spaced" href="javascript:refreshLog()">Refresh</a>
+                        <a class="button button_spaced" id="tab_logs_viewer_download" href="javascript:void(0)" download>Download</a>
+                        <a class="button button_spaced" href="javascript:deleteLog()">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="tabs_selector">
+            <label for="tab_widgets_radio" id="tab_widgets_radio_label"><h2>Widgets</h2></label>
+            <label for="tab_table_radio" id="tab_table_radio_label"><h2>Table</h2></label>
+            <label for="tab_logs_radio" id="tab_logs_radio_label"><h2>Logs</h2></label>
+        </div>
+    </div>
+    <div id="console">
+        <textarea id="console_content" class="textbox" spellcheck="false">
+[Console]
+
+
+&gt; </textarea>
+        <div id="console_toolbar">
+            <img id="console_fullscreen" src="images/icons/fullscreen.svg" title="Console Fullscreen" />
+            <img id="console_debug" src="images/icons/debug.svg" title="Debug Mode" />
+            <label id="console_packet_protocol" for="packet_protocol_dropdown_open">
+                <input id="packet_protocol_dropdown_open" type="checkbox" hidden />
+                <img src="images/icons/packet_protocol.svg" title="Packet Protocol" />
+                <select id="packet_protocol_dropdown">
+                    <option name="Default">Default</option>
+                    <option name="WebSocket">WebSocket</option>
+                    <option name="NetworkTable">NetworkTable</option>
+                </select>
+            </label>
+            <img id="console_clear" src="images/icons/clear_console.svg" title="Clear Console" />
+        </div>
+    </div>
+</div>
+
+<div id="alerts"></div>
+
+<div id="context_menu" hidden></div>
+
+<script>
+// Converts any data to something safe to use in an id, via a modified base64 encode
+// Make sure to append some text before the output, as it may start with a non-letter
+function htmlIdEncode(bin) {
+    bin = new TextEncoder().encode(bin); // Handle unicode
+    bin = Array.from(bin, byte => String.fromCodePoint(byte)).join("");
+    return btoa(bin).replaceAll("=", "").replaceAll("+", "-").replaceAll("/", "_");
+}
+
+function genNoCacheGETParam() {
+    return "?nocache=" + Math.floor(Math.random() * 1000000);
+}
+
+var themeColorsStyle = getComputedStyle(document.body);
+var themeColors = {
+    bright: themeColorsStyle.getPropertyValue("--theme-color-bright"),
+    mid: themeColorsStyle.getPropertyValue("--theme-color-mid"),
+    dark: themeColorsStyle.getPropertyValue("--theme-color-dark"),
+    gray: themeColorsStyle.getPropertyValue("--theme-color-gray"),
+    lime: themeColorsStyle.getPropertyValue("--theme-color-lime")
+};
+
+// Edited from: https://stackoverflow.com/a/54070620
+// input: r,g,b in [0,255], out: h in [0,360) and s,v in [0,1]
+function rgb2hsv(r,g,b) {
+    if (g === undefined) {
+        ([r, g, b] = r);
+    }
+    r /= 255;
+    g /= 255;
+    b /= 255;
+    let v=Math.max(r,g,b), c=v-Math.min(r,g,b);
+    let h= c && ((v==r) ? (g-b)/c : ((v==g) ? 2+(b-r)/c : 4+(r-g)/c));
+    return [60*(h<0?h+6:h), v&&c/v, v];
+}
+// Edited from: https://stackoverflow.com/a/54024653
+// input: h in [0,360] and s,v in [0,1] - output: r,g,b in [0,255]
+function hsv2rgb(h,s,v) {
+    if (s === undefined) {
+        ([h, s, v] = h);
+    }
+    let f= (n,k=(n+h/60)%6) => v - v*s*Math.max( Math.min(k,4-k,1), 0);
+    return [f(5)*255,f(3)*255,f(1)*255];
+}
+class ImageData {
+    constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext("2d");
+    }
+    poll(source) {
+        if (source) {
+            this.ctx.drawImage(source, 0, 0, this.canvas.width, this.canvas.height);
+        }
+        this.data = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+        this.pixels = this.data.data;
+    }
+    write(output) {
+        var ctx = this.ctx;
+        if (output) {
+            ctx = output.getContext("2d");
+        }
+        ctx.putImageData(this.data, 0, 0);
+    }
+    getWidth() {
+        return this.data.width;
+    }
+    getHeight() {
+        return this.data.height;
+    }
+    getNumPixels() {
+        return this.pixels.length / 4;
+    }
+    getPixelRGB(x, y) {
+        var i = (x + y * this.getWidth()) * 4;
+        return this.pixels.slice(i, i + 3);
+    }
+    getPixelHSV(x, y) {
+        return rgb2hsv(this.getPixelRGB(x, y));
+    }
+    setPixelRGB(x, y, r, g, b) {
+        if (g === undefined) {
+            ([r, g, b] = r);
+        }
+        var i = (x + y * this.getWidth()) * 4;
+        this.pixels[i] = r;
+        this.pixels[i + 1] = g;
+        this.pixels[i + 2] = b;
+    }
+    setPixelHSV(x, y, ...hsv) {
+        this.setPixelRGB(x, y, hsv2rgb(...hsv));
+    }
+}
+
+var baseIP = window.location.hostname.substring(0, window.location.hostname.lastIndexOf("."));
+var robotIP = baseIP + ".2";
+if (baseIP === "") {
+    baseIP = "localhost";
+    robotIP = "localhost";
+}
+
+var getTime;
+{
+    let startTime = Date.now();
+    getTime = () => {
+        return Date.now() - startTime;
+    };
+}
+
+
+var e_tabs = document.getElementById("tabs");
+var e_console = document.getElementById("console");
+var e_tabTable = document.getElementById("tab_table");
+var e_tabTableAllContent = document.getElementById("tab_table_all_content");
+var e_tabTableFavContent = document.getElementById("tab_table_fav_content");
+
+/*<include scripts/console.js>*/
+
+delete localStorage.data_switch_checked; // Cleanup old tab selector
+for (let tab of ["widgets", "table", "logs"]) {
+    document.getElementById("tab_" + tab + "_radio").onclick = () => {
+        localStorage.tab = tab;
+    };
+}
+if (localStorage.tab !== undefined && ["widgets", "table", "logs"].includes(localStorage.tab)) {
+    document.getElementById("tab_" + localStorage.tab + "_radio").checked = true;
+}
+
+/*<include scripts/widgets.js>*/
+/*<include scripts/tables.js>*/
+/*<include scripts/logs.js>*/
+
+
+var e_connectStatus = document.getElementById("connect_status");
+var e_packetStatus = document.getElementById("packet_status");
+function updateConnectStatus() {
+    if (netTables.connected) {
+        if (netTables.ready) {
+            e_connectStatus.setAttribute("style", "color: var(--theme-color-lime);");
+            e_connectStatus.textContent = "Connected";
+            if (netTables.getPacketProtocolName() == null) {
+                e_packetStatus.setAttribute("style", "color: var(--theme-color-mid);");
+                e_packetStatus.textContent = "[No Packet Protocol]";
+            } else {
+                if (netTables.isPacketProtocolConnected()) {
+                    e_packetStatus.setAttribute("style", "color: var(--theme-color-lime);");
+                } else {
+                    e_packetStatus.setAttribute("style", "color: var(--theme-color-bright);");
+                }
+                e_packetStatus.textContent = "[" + netTables.getPacketProtocolName()
+                        + (netTables.isPacketProtocolConnected() ? "" : " | Disconnected") + "]";
+            }
+        } else {
+            e_connectStatus.setAttribute("style", "color: var(--theme-color-bright);");
+            e_connectStatus.textContent = "Initializing ...";
+            e_packetStatus.textContent = "";
+        }
+    } else {
+        e_connectStatus.setAttribute("style", "color: var(--theme-color-mid);");
+        e_connectStatus.textContent = "Disconnected";
+        e_packetStatus.textContent = "";
+    }
+}
+
+
+/*<include scripts/alerts.js>*/
+/*<include scripts/networking.js>*/
+
+</script>
+
+</body>
+</html>

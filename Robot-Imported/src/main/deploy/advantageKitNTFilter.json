@@ -1,0 +1,12 @@
+{
+    "HIDDEN": [
+        "/DriverStation/",
+        "/SystemStats/",
+        "/PowerDistribution/",
+        "/RealOutputs/Alerts/",
+        "/RealOutputs/Console",
+        "/RealOutputs/LoggedRobot/",
+        "/RealOutputs/Logger/",
+        "/LocalADStarAK/"
+    ]
+}

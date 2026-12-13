@@ -1,0 +1,60 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-ShootSourceAndGrabPodium"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-GrabPodiumAndMoveAway"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "autoShot"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-ShootPodiumAndShootCenter"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "autoShot"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-ShootCenterAndShootAmp"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "autoShot"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-AmpShotToGrabCenterThree"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "choreoAuto": false
+}

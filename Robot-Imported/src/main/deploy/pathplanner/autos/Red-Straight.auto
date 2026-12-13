@@ -1,0 +1,18 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Red-Straight"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "choreoAuto": false
+}
