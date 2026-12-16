@@ -1,0 +1,32 @@
+#alerts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 500px;
+  font-size: 3rem;
+  opacity: 0.75;
+  pointer-events: none;
+}
+#alerts > div {
+  display: block;
+  margin-left: auto;
+  margin-top: 1rem;
+  padding: 1rem;
+  width: fit-content;
+  overflow-wrap: anywhere;
+  transform: translateX(0);
+  transition: transform 0.2s linear;
+}
+#alerts > div.alert_new {
+  transform: translateX(500px);
+}
+.alert_info {
+  color: white;
+  background-color: var(--theme-color-gray);
+}
+.alert_warning {
+  background-color: var(--theme-color-bright);
+}
+.alert_error {
+  background-color: var(--theme-color-mid);
+}
