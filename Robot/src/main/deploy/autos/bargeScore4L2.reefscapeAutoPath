@@ -1,7 +1,0 @@
-{
-  "version": 0,
-  "start": "BARGE_SIDE",
-  "pillars": ["J", "K", "L", "A"],
-  "levels": [2, 2, 2, 2],
-  "sources": ["LEFT_RIGHT", "LEFT_RIGHT", "LEFT_RIGHT"]
-}

@@ -1,7 +1,0 @@
-{
-  "version": 0,
-  "start": "PROCESSOR_SIDE",
-  "pillars": ["C", "A"],
-  "levels": [4, 4],
-  "sources": ["RIGHT_LEFT"]
-}
