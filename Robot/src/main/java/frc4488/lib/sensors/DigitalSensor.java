@@ -1,0 +1,19 @@
+package frc4488.lib.sensors;
+
+import edu.wpi.first.wpilibj.DigitalInput;
+
+public class DigitalSensor {
+
+  private DigitalInput digital;
+  private boolean inverted;
+
+  public DigitalSensor(int port, boolean inverted) {
+    this.inverted = inverted;
+
+    digital = new DigitalInput(port);
+  }
+
+  public boolean get() {
+    return digital.get() ^ inverted;
+  }
+}

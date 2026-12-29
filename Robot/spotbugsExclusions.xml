@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+	<Match>
+		<Bug pattern="EI_EXPOSE_REP2" />
+	</Match>
+	<Match>
+		<Bug pattern="CT_CONSTRUCTOR_THROW" />
+	</Match>
+	<Match>
+		<Package name="frc4488.lib.sensors.gyro.navx" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.sensors.vision.LimelightHelpers" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.sensors.vision.LimelightHelpers$PoseEstimate" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.sensors.vision.LimelightHelpers$Results" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.MotorIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.SparkMaxIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.TalonFXIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.LimelightIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.AbsoluteEncoderIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.DigitalSensorIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.DigitalInputsIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.AnalogSensorIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.LaserCANIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.PotentiometerIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.GyroIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.PhotonCameraIOInputsAutoLogged" />
+	</Match>
+	<Match>
+		<Class name="frc4488.lib.hardwareio.QuestNavIOInputsAutoLogged" />
+	</Match>
+	
+</FindBugsFilter>

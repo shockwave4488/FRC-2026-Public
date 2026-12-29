@@ -1,0 +1,144 @@
+{
+    "RobotName": "Swerve",
+    "AutoPosPathP": 10,
+    "AutoPosPathI": 0.0,
+    "AutoPosPathD": 0.0,
+    "AutoTurnP": 7.0,
+    "AutoTurnI": 0,
+    "AutoTurnD": 0,
+    "SwerveModuleDriveP": 0.1519,
+    "SwerveModuleDriveI": 0,
+    "SwerveModuleDriveD": 0,
+    "SwerveModuleDriveV": 5.315,
+    "SwerveModuleTurnP": 92.58,
+    "SwerveModuleTurnI": 0,
+    "SwerveModuleTurnD": 0,
+    "SwerveModuleDriveLowerSupplyCurrentLimit": 60,
+    "SwerveModuleDriveHigherSupplyCurrentLimit": 90,
+    "SwerveModuleDriveHigherSupplyCurrentLimitTime": 0.5,
+    "SwerveModuleTurnLowerSupplyCurrentLimit": 40,
+    "SwerveModuleTurnHigherSupplyCurrentLimit": 50,
+    "SwerveModuleTurnHigherSupplyCurrentLimitTime": 0.5,
+    "SwerveParameters": {
+        "BACK_LEFT": {
+            "MotorType": "TALON_FX",
+            "EncoderType": "CAN",
+            "CanBus": "drivetrain",
+            "DriveMotorId": 20,
+            "TurnMotorId": 21,
+            "EncoderId": 0, 
+            "EncoderZero": -0.055,
+            "DriveGearRatio": 6.75,
+            "TurnGearRatio": 15.43,
+            "X": -0.2675,
+            "Y": 0.2675
+        }, 
+        "FRONT_LEFT": {
+            "MotorType": "TALON_FX",
+            "EncoderType": "CAN",
+            "CanBus": "drivetrain",
+            "DriveMotorId": 26,
+            "TurnMotorId": 27,
+            "EncoderId": 1,
+            "EncoderZero": -0.044,
+            "DriveGearRatio": 8.08,
+            "TurnGearRatio": 15.43,
+            "X": 0.2675,
+            "Y": 0.2675
+        },
+        "FRONT_RIGHT": {
+            "MotorType": "TALON_FX",
+            "EncoderType": "CAN",
+            "CanBus": "drivetrain",
+            "DriveMotorId": 22,
+            "TurnMotorId": 23,
+            "EncoderId": 2,
+            "EncoderZero": 0.156,
+            "DriveGearRatio": 11.45,
+            "TurnGearRatio": 15.43,
+            "X": 0.2675,
+            "Y": -0.2675
+        },
+        "BACK_RIGHT": {
+            "MotorType": "TALON_FX",
+            "EncoderType": "CAN",
+            "CanBus": "drivetrain",
+            "DriveMotorId": 24,
+            "TurnMotorId": 25,
+            "EncoderId": 3,
+            "EncoderZero": 0.029,
+            "DriveGearRatio": 11.45,
+            "TurnGearRatio": 15.43,
+            "X": -0.2675,
+            "Y": -0.2675
+        }
+    },
+    "RobotParameters": {
+        "WheelRadius": 0.048
+    },
+    "PhotonVisionConstants": [
+        {
+            "Name": "PhotonVision-front",
+            "IpEnding": 11,
+            "Port": 1182,
+            "Position": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "Roll": 0,
+                "Pitch": 0,
+                "Yaw": 0
+            }
+        },
+        {
+            "Name": "PhotonVision-back-left",
+            "IpEnding": 11,
+            "Port": 1182,
+            "Position": {
+                "X": 0,
+                "Y": 0,
+                "Z": 0,
+                "Roll": 0,
+                "Pitch": 0,
+                "Yaw": 0
+            }
+        },
+        {
+            "Name": "PhotonVision-back-right",
+            "IpEnding": 11,
+            "Port": 1182,
+            "Position": {
+                "X": -0.30,
+                "Y": -0.24,
+                "Z": 0.19,
+                "Roll": 0,
+                "Pitch": 30,
+                "Yaw": 140
+            }
+        }
+    ],
+    "LimelightConstants": [
+        {
+            "Name": "limelight",
+            "IpEnding": 12,
+            "Position": {
+                "X": 0.1,
+                "Y": -0.07,
+                "Z": 0.19,
+                "Roll": 0,
+                "Pitch": -40,
+                "Yaw": 0
+            }
+        }
+    ],
+    "PigeonGyroCanID": 10,
+    "PigeonGyroCanBus": "drivetrain", 
+    "GyroAdjustment": 0,
+    "IntakeMotorID": 10,
+    "IntakeNoteSensorID": 9,
+    "DriveBaseRadius": 0.4826,
+    "QuestXOffset": 0.08,
+    "QuestYOffset": 0.07,
+    "QuestDegreesOffset": 0,
+    "DemoLevel": 0
+}

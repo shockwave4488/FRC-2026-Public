@@ -1,0 +1,78 @@
+{
+ "name":"Project",
+ "version":1,
+ "type":"Swerve",
+ "variables":{
+  "expressions":{},
+  "poses":{}
+ },
+ "config":{
+  "frontLeft":{
+   "x":{
+    "exp":"10.5314961 in",
+    "val":0.26750000094
+   },
+   "y":{
+    "exp":"10.5314961 in",
+    "val":0.26750000094
+   }
+  },
+  "backLeft":{
+   "x":{
+    "exp":"-10.5314961 in",
+    "val":-0.26750000094
+   },
+   "y":{
+    "exp":"10.5314961 in",
+    "val":0.26750000094
+   }
+  },
+  "mass":{
+   "exp":"116.548 lbs",
+   "val":52.86528353876
+  },
+  "inertia":{
+   "exp":"3.084 kg m ^ 2",
+   "val":3.084
+  },
+  "gearing":{
+   "exp":"6.11",
+   "val":6.11
+  },
+  "radius":{
+   "exp":"2 in",
+   "val":0.0508
+  },
+  "vmax":{
+   "exp":"5800 RPM",
+   "val":607.3745796940267
+  },
+  "tmax":{
+   "exp":"9.37 N * m",
+   "val":9.37
+  },
+  "cof":{
+   "exp":"1.4",
+   "val":1.4
+  },
+  "bumper":{
+   "front":{
+    "exp":"0.4064 m",
+    "val":0.4064
+   },
+   "side":{
+    "exp":"0.4064 m",
+    "val":0.4064
+   },
+   "back":{
+    "exp":"0.4064 m",
+    "val":0.4064
+   }
+  },
+  "differentialTrackWidth":{
+   "exp":"22 in",
+   "val":0.5588
+  }
+ },
+ "generationFeatures":[]
+}
